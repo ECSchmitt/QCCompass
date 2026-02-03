@@ -1,0 +1,129 @@
+---
+title: "Exploring QC Thresholds"
+description: "Understanding how threshold choices affect your data"
+---
+
+## The Problem with Defaults
+
+Every QC tool uses default thresholds—and most users accept them without question. This is problematic because:
+
+1. **Defaults are arbitrary**: Someone chose `0.3` for missingness, but why not `0.25` or `0.35`?
+2. **Context varies**: A threshold that works for cell lines may not work for clinical samples
+3. **Trade-offs exist**: Stricter thresholds = cleaner data but fewer observations
+
+## A Better Approach
+
+Instead of blindly accepting defaults, **explore** your thresholds:
+
+1. Start with defaults to get a baseline
+2. Tighten thresholds—see what additional data gets flagged
+3. Loosen thresholds—see what gets rescued
+4. Make an informed choice based on your experimental goals
+
+## Interactive Example
+
+Let's explore how missingness thresholds affect sample filtering.
+
+### Scenario
+
+You have 12 samples with missingness ranging from 5% to 45%:
+
+| Threshold | Samples Flagged | Samples Remaining |
+|-----------|-----------------|-------------------|
+| 20% | 4 | 8 |
+| 30% (default) | 2 | 10 |
+| 40% | 1 | 11 |
+| 50% | 0 | 12 |
+
+### Questions to Ask
+
+At **20% threshold** (strict):
+- Are those 4 flagged samples truly problematic?
+- Can I afford to lose them for my statistical power?
+- What conditions do they belong to?
+
+At **40% threshold** (lenient):
+- Is that borderline sample (35% missing) salvageable?
+- Will including it add noise to downstream analysis?
+- Does it correlate well with other samples despite missingness?
+
+## Correlation Threshold Exploration
+
+Correlation is trickier because it depends on **which samples you're comparing**.
+
+### Considerations
+
+- **Replicates** should correlate highly (>0.9)
+- **Different conditions** might correlate lower (0.7-0.9)
+- **Very different samples** (e.g., tissue vs. cell line) may correlate poorly
+
+::: {.callout-warning}
+## Watch Out
+If a sample has low correlation with ALL other samples, it's likely problematic. If it has low correlation only with samples from different conditions, that might be expected biology.
+:::
+
+## PCA Outlier Thresholds
+
+PCA outlier scores measure how far a sample is from the "average" sample in the dataset.
+
+### The Z-Score Approach
+
+A common approach uses z-scores:
+- **Z = 2**: ~5% of samples would be flagged by chance
+- **Z = 3**: ~0.3% of samples would be flagged by chance
+
+### Problems with Z-Scores
+
+With small sample sizes (n < 20), z-scores can be unreliable:
+- One outlier strongly affects the mean and standard deviation
+- The distribution may not be normal
+
+### Recommendations
+
+1. **Always visualize PCA** before relying on automatic outlier detection
+2. **Consider sample context** (is this outlier from a treatment group?)
+3. **Use multiple metrics** rather than PCA alone
+
+## Making Your Decision
+
+After exploring thresholds, document your choice:
+
+```markdown
+## Missingness Threshold Decision
+
+**Chosen value**: 35% (instead of default 30%)
+
+**Rationale**: Sample_07 has 32% missingness but shows high correlation
+(r=0.92) with other condition B samples. The missingness appears
+random rather than systematic. Including this sample maintains n=4
+replicates per condition.
+
+**Impact**: 1 additional sample retained vs. default threshold.
+```
+
+## The Decision Framework
+
+```{mermaid}
+flowchart TD
+    A[Apply Default Threshold] --> B{Samples Flagged?}
+    B -->|Yes| C[Examine Flagged Samples]
+    B -->|No| D[Consider Stricter Threshold]
+    C --> E{Clearly Problematic?}
+    E -->|Yes| F[Keep Default or Stricter]
+    E -->|No| G[Consider Lenient Threshold]
+    G --> H{What's the Cost?}
+    H --> I[Document Decision]
+    D --> I
+    F --> I
+```
+
+## Practice in the Lab
+
+In the accompanying notebook, you'll:
+
+1. Apply default thresholds to a real dataset
+2. Interactively explore stricter and lenient settings
+3. Observe how the "flagged" samples change
+4. Make and document your threshold choices
+
+[Continue to Lab 01 →](lab-01-core-qc.ipynb)

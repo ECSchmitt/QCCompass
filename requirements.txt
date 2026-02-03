@@ -1,0 +1,19 @@
+# Core data science
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.15
+adjustText>=0.8
+
+# Data formats
+pyarrow>=12.0
+
+# Jupyter
+jupyterlab>=4.0
+notebook>=7.0
+ipywidgets>=8.0

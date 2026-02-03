@@ -1,0 +1,93 @@
+---
+title: "Module 02: Global Proteome QC"
+description: "Quality control for global proteome experiments"
+---
+
+## Overview
+
+This module focuses on QC considerations specific to global proteome experiments—the most common type of quantitative proteomics study.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Evaluate normalization strategies and their trade-offs
+2. Handle contaminant proteins appropriately
+3. Make informed decisions about sample exclusion
+4. Assess whether your data is ready for differential analysis
+
+## Global Proteome-Specific Considerations
+
+### 1. Normalization
+
+Unlike PTM studies, global proteome data typically requires normalization to account for:
+
+- **Sample loading differences** - Different amounts of protein loaded
+- **Instrument variation** - Day-to-day MS performance changes
+- **Sample preparation variation** - Digestion efficiency differences
+
+::: {.callout-important}
+## Key Principle
+Normalization assumes that *most* proteins don't change between conditions. This is usually true for global proteome studies but may not hold for specialized samples (e.g., secretomes).
+:::
+
+### 2. Contaminants
+
+Common contaminants in proteomics include:
+
+| Source | Examples |
+|--------|----------|
+| Human | Keratins, serum albumin |
+| Reagents | Trypsin, BSA |
+| Environment | Dust, skin proteins |
+
+**Decision point**: Remove contaminants before or after QC metrics?
+
+### 3. Replicate Assessment
+
+For global proteome studies, you should verify:
+
+- Replicates cluster together in PCA
+- Within-group CV is acceptable (typically <30%)
+- No obvious batch effects separating replicates
+
+## The "Drop a Replicate?" Decision
+
+One of the most common QC decisions: should you exclude a borderline replicate?
+
+### Factors to Consider
+
+1. **Statistical power**: Do you have enough replicates remaining?
+2. **QC metrics**: Is the sample truly problematic or just different?
+3. **Biological plausibility**: Could the difference be real biology?
+4. **Impact on conclusions**: Does including/excluding change your results?
+
+### Decision Framework
+
+```{mermaid}
+flowchart TD
+    A[Sample Borderline in QC] --> B{Fails Multiple Metrics?}
+    B -->|Yes| C[Likely Exclude]
+    B -->|No| D{Critical for Statistical Power?}
+    D -->|Yes| E[Consider Keeping with Caveats]
+    D -->|No| F{Biological Explanation?}
+    F -->|Yes| G[Keep - Document Reasoning]
+    F -->|No| H[Consider Excluding]
+```
+
+## Module Contents
+
+1. [Normalization Strategies](normalization.qmd) - Compare methods and choose appropriately
+2. [Lab 02: Proteome QC](lab-02-proteome.ipynb) - Hands-on analysis
+3. [Quiz](quiz-02.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-note}
+## Remember
+
+1. **Always normalize** global proteome data (unless you have a specific reason not to)
+2. **Handle contaminants** before downstream analysis
+3. **Document replicate decisions** with clear rationale
+4. **Verify normalization worked** by checking distributions post-normalization
+:::

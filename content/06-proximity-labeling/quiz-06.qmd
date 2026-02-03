@@ -1,0 +1,154 @@
+---
+title: "Quiz 06: Proximity Labeling QC"
+description: "Test your understanding of BioID/TurboID/APEX QC"
+---
+
+## Instructions
+
+Answer the following questions about proximity labeling QC.
+
+---
+
+### Question 1: Proximity vs Interaction
+
+A protein is highly enriched (10-fold) in your TurboID experiment. Can you conclude it directly interacts with your bait?
+
+::: {.quiz-question}
+**Options:**
+
+A. Yes - high enrichment means direct interaction
+
+B. No - proximity doesn't guarantee direct interaction; it was just nearby
+
+C. Only if it's also identified by IP-MS
+
+D. Yes - but only if labeling time was <10 minutes
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. No - proximity doesn't guarantee direct interaction**
+
+Proximity labeling identifies proteins that were near the bait during labeling—they could be in the same complex, same compartment, or just passing by. High enrichment suggests close proximity but not necessarily direct binding.
+:::
+
+---
+
+### Question 2: Background Expectation
+
+What level of overlap between bait and control is typical for proximity labeling experiments?
+
+::: {.quiz-question}
+**Options:**
+
+A. <10% overlap - most proteins should be bait-specific
+
+B. 30-50% overlap - substantial background is expected
+
+C. >80% overlap - almost all proteins should be in both
+
+D. 0% overlap - controls should have no proteins
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. 30-50% overlap is typical**
+
+Unlike IP-MS, proximity labeling will always identify endogenously biotinylated proteins and abundant cellular proteins. Expect significant overlap with controls; focus on enrichment rather than presence/absence.
+:::
+
+---
+
+### Question 3: Labeling Time Trade-off
+
+You increase TurboID labeling time from 15 minutes to 4 hours. What happens?
+
+::: {.quiz-question}
+**Options:**
+
+A. More specific results (tighter radius)
+
+B. More proteins identified but less spatial specificity
+
+C. No change - TurboID is time-independent
+
+D. Fewer proteins due to enzyme inactivation
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. More proteins identified but less spatial specificity**
+
+Longer labeling times allow the biotin-AMP to diffuse further and label more proteins in the general vicinity. You'll capture more of the "neighborhood" but lose the ability to distinguish close from distant proximity.
+:::
+
+---
+
+### Question 4: Control Strategy
+
+Your TurboID-bait is localized to the ER. Which control provides the MOST useful comparison?
+
+::: {.quiz-question}
+**Options:**
+
+A. Empty vector (no TurboID)
+
+B. Cytoplasmic TurboID (different localization)
+
+C. Catalytically dead TurboID at ER (same localization, no activity)
+
+D. All of the above for different purposes
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**D. All provide useful information**
+
+- Empty vector: natural background
+- Cytoplasmic TurboID: distinguishes ER-specific from general TurboID background
+- Dead TurboID at ER: identifies proteins that bind to TurboID itself
+
+Each control addresses different background sources.
+:::
+
+---
+
+### Question 5: Result Interpretation
+
+Pyruvate carboxylase is highly abundant in both your bait and control samples with similar intensity. What does this indicate?
+
+::: {.quiz-question}
+**Options:**
+
+A. It's a specific proximal protein of your bait
+
+B. It's an endogenously biotinylated protein (background)
+
+C. There's contamination in your samples
+
+D. Your enrichment failed
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. It's an endogenously biotinylated protein**
+
+Pyruvate carboxylase is a mitochondrial enzyme that is naturally biotinylated and will appear in any streptavidin pulldown. It's expected background, not contamination or failure.
+:::
+
+---
+
+## Score Interpretation
+
+- **5/5**: Strong understanding of proximity labeling QC
+- **3-4/5**: Good foundation, review the nuances
+- **< 3/5**: Re-read the methods section carefully
+
+---
+
+[Return to Module 06](index.qmd) | [Continue to Capstone](../07-capstone/index.qmd)

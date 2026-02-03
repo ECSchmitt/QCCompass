@@ -1,0 +1,130 @@
+---
+title: "Control Strategies for Pull-downs"
+description: "Comparing control approaches for IP-MS experiments"
+---
+
+## Why Controls Matter
+
+Without appropriate controls, you cannot distinguish:
+- **True interactors** (proteins that specifically bind your bait)
+- **Background** (proteins that appear in any pull-down)
+
+Every protein detected in your IP could be:
+1. A specific interactor
+2. A bead/antibody binder
+3. A highly abundant protein that "leaks" into any prep
+4. Contamination
+
+## Control Types in Detail
+
+### 1. Bead-Only Control
+
+**What it is:** Same beads, same buffer, no antibody/bait
+
+**What it catches:**
+- Proteins that stick directly to beads
+- Buffer contaminants
+- Carryover from previous samples
+
+**What it misses:**
+- Antibody-binding proteins
+- Proteins attracted by the antibody/tag
+
+**Best for:**
+- Tag-based affinity purification (FLAG, HA, etc.)
+- When antibody background is minimal
+
+### 2. IgG Control
+
+**What it is:** Non-specific antibody (same species as your IP antibody)
+
+**What it catches:**
+- Non-specific antibody binders
+- Fc receptor-binding proteins
+- Everything bead-only catches
+
+**What it misses:**
+- Bait-specific antibody background (if using endogenous IP)
+
+**Best for:**
+- Endogenous protein IPs
+- When you need to control for antibody-mediated background
+
+### 3. Inactive Mutant
+
+**What it is:** Your bait protein with a mutation that disrupts known interaction
+
+**What it catches:**
+- Everything the bait catches *except* the disrupted interaction
+- Ideal control for known binding interfaces
+
+**What it misses:**
+- May not disrupt all interactions
+- Mutation could affect folding/stability
+
+**Best for:**
+- Well-characterized interactions
+- When you have structural knowledge
+
+### 4. Knockout/Knockdown Control
+
+**What it is:** Same IP procedure in cells lacking the bait
+
+**What it catches:**
+- Everything except bait-dependent interactions
+- The "gold standard" control
+
+**What it misses:**
+- Indirect effects of losing bait (proteome changes)
+- Compensation by paralogs
+
+**Best for:**
+- Highest-confidence interactome mapping
+- When cell lines are available
+
+## Choosing Your Controls
+
+```{mermaid}
+flowchart TD
+    A[What's your bait?] --> B{Tagged overexpression?}
+    B -->|Yes| C[Bead-only + Empty vector]
+    B -->|No| D{Endogenous IP?}
+    D -->|Yes| E[IgG + Knockout if available]
+    D -->|No| F{Other affinity?}
+    F -->|Yes| G[Matrix-only + Inactive mutant if possible]
+```
+
+## Combining Controls
+
+**Minimum:** One control type
+
+**Better:** Two complementary controls
+
+**Best:** Multiple controls addressing different background sources
+
+### Example: Comprehensive Control Strategy
+
+For an endogenous IP of ProteinX:
+
+1. **IgG control** → Antibody background
+2. **Knockout cells** → Bait-independent background
+3. **Pre-cleared lysate** → Reduces abundant contaminants
+
+## Interpreting Results with Controls
+
+| Scenario | Interpretation |
+|----------|----------------|
+| High in bait, absent in all controls | Strong interactor candidate |
+| High in bait, low in controls | Enriched, likely interactor |
+| Similar in bait and controls | Background, not specific |
+| Higher in control than bait | Definitely not an interactor |
+
+## What About Replicates?
+
+Controls need replicates too!
+
+- **Biological replicates** of bait AND control
+- Enables statistical comparison (bait vs. control)
+- Recommended: n ≥ 3 for both
+
+[Continue to Lab 05 →](lab-05-pulldown.ipynb)

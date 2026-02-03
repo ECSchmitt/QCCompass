@@ -1,0 +1,176 @@
+---
+title: "Quiz 03: Phosphoproteome QC"
+description: "Test your understanding of phospho-specific QC"
+---
+
+## Instructions
+
+Answer the following questions about phosphoproteomics QC concepts.
+
+---
+
+### Question 1: Localization Threshold
+
+You're studying a specific kinase's substrates and want to map phosphosites to known consensus motifs. Which localization threshold is most appropriate?
+
+::: {.quiz-question}
+**Options:**
+
+A. 0.5 - maximize data quantity
+
+B. 0.75 - standard threshold
+
+C. 0.9+ - need high confidence for motif analysis
+
+D. No filtering - localization doesn't matter for motif analysis
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. 0.9+ - need high confidence for motif analysis**
+
+Motif analysis requires confident site assignment. If the phosphate could be on S123 or S125, you can't reliably match it to a motif. For mechanistic studies, use stricter thresholds.
+:::
+
+---
+
+### Question 2: PTM Normalization Purpose
+
+A phosphosite shows 2-fold decrease in the treated condition. The corresponding protein shows 2-fold decrease. After normalizing to protein abundance, what fold change should you see?
+
+::: {.quiz-question}
+**Options:**
+
+A. 4-fold decrease (additive)
+
+B. No change (ratio is 1:1)
+
+C. 2-fold decrease (unchanged)
+
+D. Cannot determine without more information
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. No change (ratio is 1:1)**
+
+If both phosphosite and protein decreased 2-fold, the phosphorylation *stoichiometry* is unchanged. Normalizing (dividing or subtracting in log space) gives you ~0 fold change, indicating no regulatory change in phosphorylation.
+:::
+
+---
+
+### Question 3: When to Skip Proteome Normalization
+
+In which scenario is PTM-to-proteome normalization LEAST appropriate?
+
+::: {.quiz-question}
+**Options:**
+
+A. 24-hour drug treatment that causes protein degradation
+
+B. 5-minute kinase activation experiment
+
+C. Comparison between cancer and normal tissue
+
+D. Time-course of cell differentiation
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. 5-minute kinase activation experiment**
+
+In a 5-minute experiment, protein abundance cannot change meaningfully (protein synthesis/degradation takes longer). Phosphorylation changes will be purely regulatory, so proteome normalization is less critical. For longer treatments or biological comparisons, normalization is essential.
+:::
+
+---
+
+### Question 4: Missing Protein Data
+
+50% of your phosphosites cannot be normalized to proteome because the corresponding proteins weren't detected in the global proteome data. What should you do?
+
+::: {.quiz-question}
+**Options:**
+
+A. Discard those sites
+
+B. Impute protein values for the missing proteins
+
+C. Analyze normalized and non-normalized sites separately, noting the limitation
+
+D. Skip proteome normalization entirely
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. Analyze normalized and non-normalized sites separately, noting the limitation**
+
+Don't discard data unnecessarily, and don't impute values you don't have. Instead, analyze what you can normalize, and analyze the rest with the caveat that you cannot correct for potential protein-level changes.
+:::
+
+---
+
+### Question 5: Interpretation Challenge
+
+After PTM normalization, a phosphosite shows 3-fold increase, but the raw phospho showed 2-fold decrease. How do you interpret this?
+
+::: {.quiz-question}
+**Options:**
+
+A. The data is erroneous - these can't both be true
+
+B. The protein decreased more than the raw phospho signal, revealing increased phosphorylation stoichiometry
+
+C. The normalization method is wrong
+
+D. The site has poor localization
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. The protein decreased more than the raw phospho signal**
+
+Example: If protein decreased 8-fold but phospho only decreased 2-fold, then the *proportion* of protein that's phosphorylated actually increased. The raw data hides this because you're seeing the protein abundance effect. This is why normalization is crucial!
+:::
+
+---
+
+### Question 6: Enrichment Efficiency
+
+Your phospho enrichment shows 90% of identified peptides are phosphorylated. Is this good?
+
+::: {.quiz-question}
+**Options:**
+
+A. Excellent - very high enrichment efficiency
+
+B. Good, but check if you're losing low-abundance phosphopeptides
+
+C. Poor - should be higher
+
+D. Cannot evaluate without knowing the starting material
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Good, but check if you're losing low-abundance phosphopeptides**
+
+90% specificity is good, but extremely high enrichment can sometimes come at the cost of losing less abundant phosphopeptides. Check the total number of phosphosites identified and compare to similar studies. Very aggressive enrichment might give you fewer sites overall.
+:::
+
+---
+
+## Score Interpretation
+
+- **6/6**: Excellent mastery of phospho QC
+- **4-5/6**: Good understanding, review missed concepts
+- **< 4/6**: Re-read the PTM normalization section carefully
+
+---
+
+[Return to Module 03](index.qmd) | [Continue to Module 04](../04-ubiquitination/index.qmd)

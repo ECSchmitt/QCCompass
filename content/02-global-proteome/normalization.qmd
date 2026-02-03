@@ -1,0 +1,125 @@
+---
+title: "Normalization Strategies"
+description: "Comparing and choosing normalization methods"
+---
+
+## Why Normalize?
+
+Normalization corrects for **technical variation** between samples while preserving **biological variation**. Common sources of technical variation:
+
+- Different amounts of sample loaded
+- Variable digestion efficiency
+- Instrument drift over acquisition time
+- Day-to-day MS performance changes
+
+## Common Normalization Methods
+
+### 1. No Normalization
+
+Use raw intensities without adjustment.
+
+**When appropriate:**
+- When you've already normalized during processing (e.g., MaxLFQ)
+- When comparing relative changes within samples
+- Never for comparing absolute values between samples
+
+### 2. Median Normalization
+
+Shift each sample so all have the same median intensity.
+
+```
+normalized = intensity - sample_median + global_median
+```
+
+**Advantages:**
+- Simple and robust
+- Works well when most proteins don't change
+- Resistant to outliers
+
+**Disadvantages:**
+- Assumes symmetric distribution of changes
+- May not correct for intensity-dependent bias
+
+### 3. Quantile Normalization
+
+Force all samples to have identical intensity distributions.
+
+**Advantages:**
+- Strongest correction for distribution differences
+- Standard in microarray analysis
+
+**Disadvantages:**
+- Most aggressive - may remove biological signal
+- Assumes all samples *should* have identical distributions
+- Not appropriate if conditions have global proteome shifts
+
+### 4. Variance Stabilization (VSN)
+
+Apply a transformation that stabilizes variance across the intensity range.
+
+**Advantages:**
+- Corrects for intensity-dependent variance
+- Good theoretical foundation
+
+**Disadvantages:**
+- More complex to implement
+- Requires sufficient data
+
+## Comparison Guide
+
+| Method | Aggressiveness | Best For |
+|--------|---------------|----------|
+| None | None | Pre-normalized data |
+| Median | Low | Most proteomics experiments |
+| Quantile | High | Strong technical variation |
+| VSN | Medium | Intensity-dependent bias |
+
+## Visual Comparison
+
+A good normalization should:
+
+1. **Align medians** across samples
+2. **Reduce distribution differences** without eliminating them entirely
+3. **Preserve biological grouping** in PCA
+
+::: {.callout-warning}
+## Red Flags After Normalization
+
+- Samples that were outliers before are still outliers
+- Biological groups no longer separate
+- Distributions become *too* similar (over-normalization)
+:::
+
+## Making the Choice
+
+### Default Recommendation: Median Normalization
+
+For most global proteome experiments, median normalization is appropriate because:
+
+1. It's based on a reasonable assumption (most proteins don't change)
+2. It's robust to outliers
+3. It's easy to understand and communicate
+
+### When to Consider Alternatives
+
+**Use no normalization if:**
+- Data is already normalized (MaxLFQ, TMT ratio, etc.)
+- You're studying secretomes or other non-global samples
+
+**Use quantile normalization if:**
+- You have strong technical batch effects
+- Samples were processed in very different conditions
+- Median normalization doesn't adequately correct distributions
+
+**Use VSN if:**
+- You observe intensity-dependent variance
+- You need variance-stabilized data for statistical tests
+
+## Practical Tips
+
+1. **Always visualize** before and after normalization
+2. **Check PCA** to ensure biological groups still separate
+3. **Document your choice** and rationale
+4. **Consider the downstream analysis** - some methods expect specific normalization
+
+[Continue to Lab 02 →](lab-02-proteome.ipynb)

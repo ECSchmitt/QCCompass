@@ -1,0 +1,77 @@
+---
+title: "Module 07: Capstone"
+description: "Apply everything you've learned to a real-world scenario"
+---
+
+## Overview
+
+Congratulations on reaching the capstone! In this module, you'll apply all the QC skills you've developed to analyze a "mystery dataset" with multiple planted issues.
+
+## The Challenge
+
+You've been handed a proteomics dataset with minimal documentation. Your task:
+
+1. **Identify** the experimental design and data type
+2. **Apply** appropriate QC methods
+3. **Detect** and characterize quality issues
+4. **Make** a defensible go/no-go decision
+5. **Document** everything in a professional QC report
+
+## Learning Objectives
+
+By completing the capstone, you will demonstrate:
+
+1. Independent application of QC checklists
+2. Appropriate threshold selection with justification
+3. Recognition of multiple QC issue types
+4. Clear documentation and communication
+5. Defensible decision-making
+
+## The Dataset
+
+The mystery dataset includes:
+
+- An intensity matrix (rows = features, columns = samples)
+- Sample metadata (minimal, as in real life)
+- No documentation about experimental design or expected results
+
+**Your first task:** Figure out what kind of experiment this is!
+
+## Evaluation Rubric
+
+Your capstone will be evaluated on:
+
+| Criterion | Excellent | Adequate | Needs Improvement |
+|-----------|-----------|----------|-------------------|
+| **Issue Identification** | Identifies all major issues | Identifies most issues | Misses key issues |
+| **Threshold Selection** | Justified with exploration | Uses defaults with rationale | No justification |
+| **Documentation** | Complete decision log | Partial documentation | Missing decisions |
+| **Go/No-Go Decision** | Defensible with evidence | Reasonable but incomplete | Unsupported |
+| **Report Quality** | Clear, professional | Understandable | Unclear or missing |
+
+## Module Contents
+
+1. [Rubric Details](rubric.qmd) - What makes a good QC report
+2. [Lab 07: Capstone](lab-07-capstone.ipynb) - The challenge
+
+## Tips for Success
+
+::: {.callout-tip}
+## Strategy
+
+1. **Start with exploration** - What does the data look like?
+2. **Apply the checklist** - Work through metrics systematically
+3. **Document as you go** - Don't wait until the end
+4. **Consider context** - What experimental design makes sense?
+5. **Be explicit** - State your assumptions and reasoning
+:::
+
+## Submission
+
+Complete the capstone notebook, which will generate:
+
+1. A QC decision log (markdown)
+2. Summary visualizations
+3. Your go/no-go decision with full justification
+
+Good luck!

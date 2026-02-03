@@ -1,0 +1,95 @@
+name: Run Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install nbconvert nbclient
+
+      - name: Execute notebooks
+        run: |
+          # Find and execute all lab notebooks
+          for notebook in $(find content -name "lab-*.ipynb" -type f); do
+            echo "Executing $notebook..."
+            jupyter nbconvert --to notebook --execute --inplace "$notebook" || exit 1
+          done
+        continue-on-error: false
+
+  lint-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install linting tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff
+
+      - name: Run ruff
+        run: |
+          ruff check notebooks/utils/ --ignore E501
+
+  validate-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas
+
+      - name: Validate dataset structure
+        run: |
+          python -c "
+          import os
+          import pandas as pd
+
+          data_dirs = ['data/core-qc', 'data/proteome', 'data/phospho',
+                       'data/ubiquitin', 'data/pulldown', 'data/proximity', 'data/capstone']
+
+          for data_dir in data_dirs:
+              if os.path.exists(data_dir):
+                  metadata_path = os.path.join(data_dir, 'sample_metadata.csv')
+                  if os.path.exists(metadata_path):
+                      df = pd.read_csv(metadata_path)
+                      print(f'{data_dir}: {len(df)} samples')
+                      assert 'sample_id' in df.columns, f'Missing sample_id in {metadata_path}'
+                  else:
+                      print(f'{data_dir}: No metadata file yet')
+              else:
+                  print(f'{data_dir}: Directory not found')
+
+          print('Data validation complete!')
+          "

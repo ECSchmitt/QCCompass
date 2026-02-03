@@ -1,0 +1,133 @@
+---
+title: "Proximity Labeling Methods"
+description: "Understanding BioID, TurboID, and APEX principles"
+---
+
+## Method-Agnostic Principles
+
+While BioID/TurboID and APEX differ mechanistically, the QC principles are similar:
+
+1. **Control for enzyme-independent background**
+2. **Assess labeling specificity**
+3. **Consider spatial resolution limitations**
+4. **Account for expression level effects**
+
+## Essential Controls
+
+### Control Type 1: No Enzyme
+
+Cells without the proximity labeling enzyme:
+- Parental cells
+- Empty vector transfected cells
+
+**Purpose:** Identifies naturally biotinylated proteins and streptavidin-binding contaminants.
+
+### Control Type 2: Catalytically Dead Enzyme
+
+Enzyme with mutation that abolishes activity:
+- BirA*-R118G (dead BioID)
+- APEX2-H41A (dead APEX)
+
+**Purpose:** Controls for proteins that interact with the enzyme itself rather than being proximity-labeled.
+
+### Control Type 3: Different Localization
+
+Same enzyme targeted to a different cellular location:
+- NLS-TurboID (nuclear)
+- CAAX-TurboID (plasma membrane)
+
+**Purpose:** Distinguishes location-specific proximal proteins from general background.
+
+## Assessing Background
+
+### Expected Background Proteins
+
+Every proximity labeling experiment will identify:
+- Endogenous biotinylated proteins (carboxylases)
+- Highly abundant proteins
+- Streptavidin-interacting proteins
+
+### Red Flags
+
+- Control identifies as many proteins as bait
+- No enrichment over control
+- Known localization markers absent
+
+### Good Signs
+
+- Clear enrichment in bait vs. control
+- Expected compartment markers present
+- Known interactors recovered
+
+## Spatial Considerations
+
+### The "Labeling Radius" Concept
+
+Proximity labeling doesn't define a sharp boundary:
+
+```
+Distance from bait → Labeling probability
+┌───────────────────────────────────────┐
+│  ████████████                         │ Very close (direct)
+│  ████████████████████                 │ Close (same complex)
+│  ████████████████████████████         │ Nearby (same domain)
+│  ████████████████████████████████████ │ Far (same compartment)
+└───────────────────────────────────────┘
+```
+
+### Interpretation Guidelines
+
+| Enrichment | Interpretation |
+|------------|----------------|
+| Very high (>10x) | Likely close proximity or abundant |
+| High (5-10x) | Probably in same complex/domain |
+| Moderate (2-5x) | Same compartment, less certain |
+| Low (<2x) | Background or very distal |
+
+## Labeling Time Optimization
+
+### Short Labeling (minutes)
+
+- More specific to immediate proximity
+- Fewer proteins identified
+- May miss transient neighbors
+
+### Long Labeling (hours)
+
+- More complete neighborhood coverage
+- More background
+- Proteins may have moved during labeling
+
+### Choosing Labeling Time
+
+| Goal | Recommended Time |
+|------|------------------|
+| Direct contacts | Shortest possible |
+| Complex members | Medium (10-60 min) |
+| Compartment survey | Longer (hours) |
+| Dynamic interactions | Time-course |
+
+## QC Metrics for Proximity Labeling
+
+1. **Total labeled proteins** - Compare to controls and literature
+2. **Enrichment distribution** - Should be skewed toward bait
+3. **Compartment markers** - Expected proteins should be present
+4. **Known interactors** - If available, should be enriched
+5. **Background proteins** - Should not dominate the dataset
+
+## Decision Framework
+
+```{mermaid}
+flowchart TD
+    A[Proximity Labeling Data] --> B{Enrichment vs Control?}
+    B -->|High| C[Check compartment markers]
+    B -->|Low| D[Troubleshoot: expression, labeling time, enrichment]
+    C --> E{Expected markers present?}
+    E -->|Yes| F[Proceed with analysis]
+    E -->|No| G[Verify bait localization]
+    F --> H{Known interactors enriched?}
+    H -->|Yes| I[High confidence dataset]
+    H -->|No| J[Moderate confidence - note caveats]
+```
+
+[Continue to Lab 06 →](lab-06-proximity.ipynb)

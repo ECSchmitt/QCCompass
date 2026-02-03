@@ -1,0 +1,13 @@
+sample_id,sample_type,control_type
+bait_1,bait,bait
+bait_2,bait,bait
+bait_3,bait,bait
+beads_1,beads,bead_only
+beads_2,beads,bead_only
+beads_3,beads,bead_only
+IgG_1,IgG,IgG
+IgG_2,IgG,IgG
+IgG_3,IgG,IgG
+KO_1,KO,knockout
+KO_2,KO,knockout
+KO_3,KO,knockout

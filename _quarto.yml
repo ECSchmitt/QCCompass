@@ -1,0 +1,114 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "QC Compass"
+  description: "Interactive proteomics QC training for undergraduates"
+  site-url: https://ecschmitt.github.io/QCCompass
+  repo-url: https://github.com/ECSchmitt/QCCompass
+  repo-actions: [edit, issue]
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Modules
+        menu:
+          - href: content/00-getting-started/index.qmd
+            text: "00: Getting Started"
+          - href: content/01-core-qc/index.qmd
+            text: "01: Core QC"
+          - href: content/02-global-proteome/index.qmd
+            text: "02: Global Proteome"
+          - href: content/03-phosphoproteome/index.qmd
+            text: "03: Phosphoproteome"
+          - href: content/04-ubiquitination/index.qmd
+            text: "04: Ubiquitination"
+          - href: content/05-pulldowns/index.qmd
+            text: "05: Pull-downs"
+          - href: content/06-proximity-labeling/index.qmd
+            text: "06: Proximity Labeling"
+          - href: content/07-capstone/index.qmd
+            text: "07: Capstone"
+    right:
+      - icon: github
+        href: https://github.com/ECSchmitt/QCCompass
+      - text: "Launch Binder"
+        href: https://mybinder.org/v2/gh/ECSchmitt/QCCompass/main?urlpath=lab
+
+  sidebar:
+    - title: "Course Content"
+      style: "docked"
+      search: true
+      contents:
+        - section: "Getting Started"
+          contents:
+            - content/00-getting-started/index.qmd
+            - content/00-getting-started/lab-00-intro.ipynb
+        - section: "Core QC"
+          contents:
+            - content/01-core-qc/index.qmd
+            - content/01-core-qc/thresholds.qmd
+            - content/01-core-qc/lab-01-core-qc.ipynb
+            - content/01-core-qc/quiz-01.qmd
+        - section: "Global Proteome"
+          contents:
+            - content/02-global-proteome/index.qmd
+            - content/02-global-proteome/normalization.qmd
+            - content/02-global-proteome/lab-02-proteome.ipynb
+            - content/02-global-proteome/quiz-02.qmd
+        - section: "Phosphoproteome"
+          contents:
+            - content/03-phosphoproteome/index.qmd
+            - content/03-phosphoproteome/localization.qmd
+            - content/03-phosphoproteome/ptm-normalization.qmd
+            - content/03-phosphoproteome/lab-03-phospho.ipynb
+            - content/03-phosphoproteome/quiz-03.qmd
+        - section: "Ubiquitination"
+          contents:
+            - content/04-ubiquitination/index.qmd
+            - content/04-ubiquitination/kgg-enrichment.qmd
+            - content/04-ubiquitination/lab-04-ubiquitin.ipynb
+            - content/04-ubiquitination/quiz-04.qmd
+        - section: "Pull-downs"
+          contents:
+            - content/05-pulldowns/index.qmd
+            - content/05-pulldowns/controls.qmd
+            - content/05-pulldowns/lab-05-pulldown.ipynb
+            - content/05-pulldowns/quiz-05.qmd
+        - section: "Proximity Labeling"
+          contents:
+            - content/06-proximity-labeling/index.qmd
+            - content/06-proximity-labeling/methods.qmd
+            - content/06-proximity-labeling/lab-06-proximity.ipynb
+            - content/06-proximity-labeling/quiz-06.qmd
+        - section: "Capstone"
+          contents:
+            - content/07-capstone/index.qmd
+            - content/07-capstone/rubric.qmd
+            - content/07-capstone/lab-07-capstone.ipynb
+
+  page-footer:
+    left: "QC Compass - Proteomics QC Training"
+    right:
+      - icon: github
+        href: https://github.com/ECSchmitt/QCCompass
+    center: "Licensed under MIT"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: true
+    code-copy: true
+
+execute:
+  freeze: auto
+
+jupyter: python3

@@ -1,0 +1,138 @@
+---
+title: "K-GG Enrichment QC"
+description: "Assessing ubiquitin enrichment quality"
+---
+
+## K-GG Enrichment Overview
+
+K-GG remnant peptide enrichment is the standard approach for ubiquitin proteomics:
+
+1. Lyse cells and digest proteins with trypsin
+2. Immunoprecipitate K-GG peptides using anti-K-GG antibody
+3. Analyze by LC-MS/MS
+4. Identify sites where lysines carry GG remnants
+
+## Key QC Metrics
+
+### 1. Enrichment Specificity
+
+What fraction of identified peptides contain K-GG modifications?
+
+| Specificity | Quality |
+|-------------|---------|
+| > 60% | Excellent |
+| 40-60% | Good |
+| 20-40% | Acceptable |
+| < 20% | Poor - troubleshoot |
+
+**Calculation:**
+```
+Specificity = K-GG peptides / Total peptides
+```
+
+### 2. Total Sites Identified
+
+Compare to published datasets and your previous experiments:
+
+- Typical range: 5,000-20,000 sites per experiment
+- Lower numbers may indicate:
+  - Starting material issues
+  - Enrichment problems
+  - MS acquisition issues
+
+### 3. Site Reproducibility
+
+Across replicates:
+- Overlap of identified sites
+- Correlation of site intensities
+- Consistent patterns per condition
+
+### 4. Sample-to-Sample Variation
+
+Check for samples with:
+- Unusually low site counts
+- Poor overlap with other samples
+- Different intensity distributions
+
+## Common Issues
+
+### Low Enrichment Efficiency
+
+**Possible causes:**
+- Antibody quality/amount
+- Sample input too low
+- Over-digestion (destroying epitope)
+- High detergent carry-over
+
+**QC response:** Check total K-GG peptides and specificity
+
+### Missing Sites in Replicates
+
+**Possible causes:**
+- Stochastic sampling (DDA)
+- Variable enrichment efficiency
+- True biological variation
+
+**QC response:** Examine missingness patterns, consider DIA
+
+### Batch Effects
+
+**Possible causes:**
+- Different antibody lots
+- Day-to-day variation in IP
+- Sample processing order
+
+**QC response:** Include batch in metadata, assess in PCA
+
+## Visualization Approaches
+
+### 1. Site Counts per Sample
+
+```{python}
+#| eval: false
+sites_per_sample = kgg_matrix.notna().sum()
+plt.bar(sites_per_sample.index, sites_per_sample.values)
+plt.ylabel('K-GG Sites Detected')
+```
+
+### 2. Specificity per Sample
+
+If you have total peptide counts:
+
+```{python}
+#| eval: false
+specificity = kgg_peptides / total_peptides
+plt.bar(samples, specificity)
+plt.axhline(y=0.5, color='r', linestyle='--')
+```
+
+### 3. Overlap Between Replicates
+
+```{python}
+#| eval: false
+# Venn diagram or UpSet plot
+from matplotlib_venn import venn3
+sets = [set(rep1_sites), set(rep2_sites), set(rep3_sites)]
+venn3(sets, ('Rep1', 'Rep2', 'Rep3'))
+```
+
+## Making Go/No-Go Decisions
+
+### GO if:
+- Enrichment specificity > 40%
+- Site numbers consistent across samples
+- Replicate correlation acceptable
+- No obvious batch effects
+
+### NO-GO if:
+- Very low specificity (< 20%)
+- Major sample-to-sample variation unexplained by biology
+- Key samples/conditions missing most data
+
+### CONDITIONAL if:
+- Moderate issues that can be addressed:
+  - Exclude one poor sample
+  - Include batch as covariate
+  - Use data for discovery but require validation
+
+[Continue to Lab 04 →](lab-04-ubiquitin.ipynb)

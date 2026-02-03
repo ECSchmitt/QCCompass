@@ -1,0 +1,128 @@
+/* QC Compass Custom Styles */
+
+/* Decision boxes */
+.decision-box {
+  background-color: #f8f9fa;
+  border-left: 4px solid #0d6efd;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.25rem;
+}
+
+.decision-box.warning {
+  border-left-color: #ffc107;
+  background-color: #fff8e1;
+}
+
+.decision-box.danger {
+  border-left-color: #dc3545;
+  background-color: #ffebee;
+}
+
+.decision-box.success {
+  border-left-color: #198754;
+  background-color: #e8f5e9;
+}
+
+/* Checkpoint styling */
+.checkpoint {
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+}
+
+.checkpoint h4 {
+  color: #1565c0;
+  margin-top: 0;
+}
+
+/* Quiz styling */
+.quiz-question {
+  background-color: #f5f5f5;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+}
+
+.quiz-options {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.quiz-options li {
+  padding: 0.5rem;
+  margin: 0.25rem 0;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.quiz-options li:hover {
+  background-color: #e0e0e0;
+}
+
+/* Code output styling */
+.cell-output {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Navigation improvements */
+.sidebar-item {
+  font-size: 0.9rem;
+}
+
+/* Callout customization */
+.callout-note {
+  border-left-color: #0d6efd;
+}
+
+.callout-tip {
+  border-left-color: #198754;
+}
+
+.callout-warning {
+  border-left-color: #ffc107;
+}
+
+.callout-important {
+  border-left-color: #dc3545;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th {
+  background-color: #f8f9fa;
+}
+
+/* Threshold slider styling */
+.threshold-demo {
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+
+/* Module header styling */
+.module-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.module-header h1 {
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.module-header p {
+  opacity: 0.9;
+  margin-bottom: 0;
+}

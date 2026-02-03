@@ -1,0 +1,188 @@
+---
+title: "Quiz 02: Global Proteome QC"
+description: "Test your understanding of proteome-specific QC"
+---
+
+## Instructions
+
+Answer the following questions about global proteome QC concepts.
+
+---
+
+### Question 1: Normalization Assumption
+
+Median normalization assumes that most proteins don't change between conditions. When might this assumption be violated?
+
+::: {.quiz-question}
+**Options:**
+
+A. When comparing cancer vs. normal tissue
+
+B. When analyzing secretome samples (only secreted proteins)
+
+C. When samples have different loading amounts
+
+D. When using TMT labeling
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. When analyzing secretome samples**
+
+Secretome samples contain only secreted proteins, which may globally shift under treatment. Median normalization assumes the *majority* of proteins don't change, which holds for whole-cell lysates (thousands of housekeeping proteins) but may not hold for specialized fractions.
+:::
+
+---
+
+### Question 2: Contaminant Handling
+
+You notice that keratin proteins show high intensity in all samples but correlate poorly with other proteins. What's the best approach?
+
+::: {.quiz-question}
+**Options:**
+
+A. Include them - they're still quantitative data
+
+B. Remove them before normalization and QC
+
+C. Use them as internal standards
+
+D. Only remove them if they affect downstream statistics
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Remove them before normalization and QC**
+
+Contaminants like keratins should be removed early because:
+1. They can skew normalization (especially median normalization)
+2. They can affect correlation-based QC metrics
+3. They have no biological relevance to your question
+:::
+
+---
+
+### Question 3: Normalization Comparison
+
+After comparing normalization methods, you see that quantile normalization causes two treatment samples to cluster with controls in PCA, while median normalization preserves their separation. What should you conclude?
+
+::: {.quiz-question}
+**Options:**
+
+A. Quantile normalization is better because it removes technical variation
+
+B. Median normalization is better because it preserves biological signal
+
+C. You need more samples to decide
+
+D. The biological effect is probably an artifact
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Median normalization is better for this dataset**
+
+Quantile normalization is aggressive and can remove biological signal along with technical variation. If treatment samples lose their separation with quantile normalization, that signal was probably biological. Median normalization is typically a safer choice that preserves more biology.
+:::
+
+---
+
+### Question 4: Drop Replicate Decision
+
+A sample has 28% missingness and correlation of 0.82. Default thresholds are 30% and 0.8. The sample is from a condition with only 3 replicates. Should you exclude it?
+
+::: {.quiz-question}
+**Options:**
+
+A. Yes - it's close to thresholds and borderline quality
+
+B. No - it passes both thresholds and you need the statistical power
+
+C. Exclude it but report results with and without
+
+D. Lower the thresholds so it passes more clearly
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. No - it passes both thresholds and you need the statistical power**
+
+The sample passes your stated thresholds. With only 3 replicates, losing one would severely impact your ability to detect real differences. Unless there's strong evidence of a technical problem (e.g., doesn't cluster with its group in PCA), retain the sample.
+:::
+
+---
+
+### Question 5: Post-Normalization QC
+
+After median normalization, sample distributions align well, but one sample still has unusually high median correlation with samples from a different batch. This could indicate:
+
+::: {.quiz-question}
+**Options:**
+
+A. Successful batch effect correction
+
+B. A sample swap or labeling error
+
+C. Over-normalization
+
+D. Nothing - correlation should be high after normalization
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. A sample swap or labeling error**
+
+If a sample correlates more with a different batch than its own batch after normalization, this is a red flag for sample identity issues. Normalization corrects for systematic differences but shouldn't make samples from different batches correlate more with each other than with their own batch.
+:::
+
+---
+
+### Question 6: Normalization Order
+
+In what order should you perform these steps?
+
+1. Remove contaminants
+2. Apply normalization
+3. Calculate sample correlations
+4. Flag QC failures
+
+::: {.quiz-question}
+**Options:**
+
+A. 1 → 2 → 3 → 4
+
+B. 3 → 4 → 1 → 2
+
+C. 2 → 1 → 3 → 4
+
+D. 1 → 3 → 2 → 4
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**A. 1 → 2 → 3 → 4**
+
+The correct order:
+1. Remove contaminants (they can skew everything)
+2. Normalize (correct technical variation)
+3. Calculate correlations (on clean, normalized data)
+4. Flag failures (based on corrected metrics)
+:::
+
+---
+
+## Score Interpretation
+
+- **6/6**: Excellent understanding of proteome QC
+- **4-5/6**: Good foundation, review missed concepts
+- **< 4/6**: Re-read the module and redo the lab
+
+---
+
+[Return to Module 02](index.qmd) | [Continue to Module 03](../03-phosphoproteome/index.qmd)

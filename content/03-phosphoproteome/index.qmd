@@ -1,0 +1,91 @@
+---
+title: "Module 03: Phosphoproteome QC"
+description: "Quality control for phosphoproteomics experiments"
+---
+
+## Overview
+
+Phosphoproteomics adds unique QC considerations beyond global proteome analysis. This module covers phospho-specific metrics and the critical concept of normalizing to protein abundance.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Evaluate phosphosite localization quality
+2. Assess enrichment efficiency
+3. Normalize phosphosite data to proteome abundance
+4. Make informed decisions about localization thresholds
+
+## Phospho-Specific QC Considerations
+
+### 1. Localization Confidence
+
+Not all identified phosphosites are equally confident. The position of phosphorylation may be ambiguous when:
+
+- Multiple S/T/Y residues are close together
+- The MS2 spectrum doesn't cover the phosphorylated region
+- Signal intensity is low
+
+**Localization probability** (0-1) indicates confidence that the phosphorylation is on the reported residue.
+
+::: {.callout-warning}
+## Common Threshold Debate
+
+Some studies use 0.75 (Class I sites), others use 0.9 or higher. The choice depends on your goals:
+- **Discovery/exploratory**: 0.75 may be acceptable
+- **Validation/mechanistic**: 0.9+ preferred
+:::
+
+### 2. Enrichment Performance
+
+Phosphopeptide enrichment is never perfect. Assess:
+
+| Metric | What It Tells You |
+|--------|-------------------|
+| % phosphopeptides | Enrichment specificity |
+| # sites per protein | Coverage depth |
+| Single vs multi-phospho | Enrichment efficiency |
+
+### 3. PTM-to-Proteome Normalization
+
+**This is the most important concept in PTM analysis.**
+
+If a protein's abundance decreases, its phosphorylation sites will *appear* to decrease—even if the modification stoichiometry hasn't changed.
+
+```
+Observed: Site intensity ↓ 50%
+Reality: Protein abundance ↓ 50%, phosphorylation unchanged
+```
+
+**Solution**: Normalize site intensities to protein abundance:
+
+```
+Adjusted site = Site intensity / Protein intensity
+```
+
+::: {.callout-important}
+## Why This Matters
+
+Without proteome normalization, you risk:
+- False positives: Sites appear changed due to protein changes
+- False negatives: True regulatory changes masked by protein changes
+- Misinterpreting biology: Confusing abundance with regulation
+:::
+
+## Module Contents
+
+1. [Localization Filtering](localization.qmd) - Threshold selection
+2. [PTM-to-Proteome Normalization](ptm-normalization.qmd) - Critical concept
+3. [Lab 03: Phospho QC](lab-03-phospho.ipynb) - Hands-on analysis
+4. [Quiz](quiz-03.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-note}
+## Remember
+
+1. **Check localization** before trusting site assignments
+2. **Normalize to proteome** when matched data is available
+3. **Document threshold choices** with clear rationale
+4. **Consider enrichment quality** when interpreting results
+:::

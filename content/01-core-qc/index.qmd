@@ -1,0 +1,100 @@
+---
+title: "Module 01: Core QC"
+description: "Universal quality control checklist for proteomics data"
+---
+
+## Overview
+
+This module introduces the universal QC checklist that applies to **all** proteomics experiments, regardless of the specific workflow (global proteome, phospho, pull-downs, etc.).
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Apply a systematic QC checklist to any proteomics dataset
+2. Understand and interpret key QC metrics (missingness, correlation, PCA outliers)
+3. Explore how different thresholds affect your data
+4. Make and document defensible QC decisions
+
+## The Universal QC Checklist
+
+Every proteomics dataset should be evaluated using these core metrics:
+
+### 1. Sample-Level QC
+
+| Metric | What It Tells You | Default Threshold |
+|--------|-------------------|-------------------|
+| **Missingness** | Sample completeness | < 30% missing |
+| **Median correlation** | Sample similarity | > 0.8 |
+| **PCA outlier score** | Overall deviation | < 3 standard deviations |
+| **Total intensity** | Sample loading | Within 2× of median |
+
+### 2. Feature-Level QC
+
+| Metric | What It Tells You | Default Threshold |
+|--------|-------------------|-------------------|
+| **Missingness** | Feature detectability | < 50% missing |
+| **CV within groups** | Measurement precision | < 30% (typically) |
+
+### 3. Global Assessment
+
+| Metric | What It Tells You |
+|--------|-------------------|
+| **Batch effects** | Systematic technical variation |
+| **Replicate clustering** | Biological vs. technical variation |
+| **Overall missingness pattern** | Random vs. systematic |
+
+## Why These Metrics?
+
+### Missingness
+
+Missing values in proteomics are usually **not random**—they typically indicate that a protein was below the detection limit. High missingness in a sample often indicates:
+
+- Low sample input
+- Sample degradation
+- Technical failure
+
+### Correlation
+
+Samples from the same experiment should correlate well because they share most of the proteome. Low correlation suggests:
+
+- Sample swap or contamination
+- Major technical problems
+- Fundamentally different biology (which might be expected!)
+
+### PCA Outliers
+
+PCA captures the major sources of variation. Samples that are extreme outliers in PCA space are "different" from others in a way that encompasses many proteins simultaneously.
+
+::: {.callout-tip}
+## Context Matters!
+A sample might be a PCA outlier because of a **real biological effect** (treatment response) rather than a technical problem. Always consider your experimental design when interpreting outliers.
+:::
+
+## The Threshold Problem
+
+Default thresholds are **starting points, not rules**. In the next section, you'll learn to explore how threshold choices affect your data.
+
+Key questions to ask:
+
+1. How many samples/features are flagged at the default threshold?
+2. What happens if I make the threshold stricter? More lenient?
+3. Are the flagged items genuinely problematic, or borderline?
+4. What's the cost of excluding too much vs. including low-quality data?
+
+## Module Contents
+
+1. [Threshold Exploration](thresholds.qmd) - Understanding QC threshold trade-offs
+2. [Lab 01: Core QC](lab-01-core-qc.ipynb) - Hands-on QC analysis
+3. [Quiz](quiz-01.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-important}
+## Remember
+
+1. **Apply the checklist systematically** - Don't skip metrics
+2. **Explore thresholds** - Understand what you're including/excluding
+3. **Document decisions** - Write down why you made each choice
+4. **Consider context** - Experimental design affects interpretation
+:::

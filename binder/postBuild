@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Enable Jupyter widgets
+jupyter labextension install @jupyter-widgets/jupyterlab-manager || true
+
+# Install any additional packages not in environment.yml
+pip install adjustText
+
+echo "Binder environment setup complete!"

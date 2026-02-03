@@ -1,0 +1,60 @@
+---
+title: "QC Compass"
+subtitle: "Interactive Proteomics Quality Control Training"
+---
+
+## Welcome to QC Compass
+
+QC Compass is an interactive course designed to teach proteomics undergraduates how to assess data quality and make defensible go/no-go decisions. Through hands-on exercises with realistic datasets, you'll learn to apply systematic quality control workflows to mass spectrometry data.
+
+::: {.callout-tip}
+## Quick Start
+Click the **Launch Binder** button in the navigation bar to start learning immediately—no installation required!
+:::
+
+## What You'll Learn
+
+By completing this course, you will be able to:
+
+1. **Apply systematic QC checklists** to proteomics datasets
+2. **Understand threshold trade-offs** and make informed decisions
+3. **Evaluate specialized workflows** including phosphoproteomics, ubiquitination, pull-downs, and proximity labeling
+4. **Document QC decisions** with clear justifications
+5. **Identify common QC issues** and determine appropriate responses
+
+## Course Structure
+
+The course consists of 8 modules, each building on previous concepts:
+
+| Module | Title | Focus |
+|--------|-------|-------|
+| 00 | [Getting Started](content/00-getting-started/index.qmd) | Environment setup, data loading |
+| 01 | [Core QC](content/01-core-qc/index.qmd) | Universal QC checklist, thresholds |
+| 02 | [Global Proteome](content/02-global-proteome/index.qmd) | Normalization, outlier decisions |
+| 03 | [Phosphoproteome](content/03-phosphoproteome/index.qmd) | Localization, PTM normalization |
+| 04 | [Ubiquitination](content/04-ubiquitination/index.qmd) | K-GG enrichment QC |
+| 05 | [Pull-downs](content/05-pulldowns/index.qmd) | Control strategies |
+| 06 | [Proximity Labeling](content/06-proximity-labeling/index.qmd) | Background assessment |
+| 07 | [Capstone](content/07-capstone/index.qmd) | End-to-end QC report |
+
+## Prerequisites
+
+- Basic understanding of mass spectrometry-based proteomics
+- Familiarity with Python (variables, functions, basic data manipulation)
+- No prior QC experience required
+
+## Data Formats
+
+This course uses synthetic datasets designed to illustrate specific QC challenges. The tools support:
+
+- **DIA-NN** parquet output files
+- **MaxQuant** text files (proteinGroups, evidence, Phospho(STY)Sites, GlyGly(K)Sites)
+
+## Getting Help
+
+- **Course questions**: Open an issue on [GitHub](https://github.com/ECSchmitt/QCCompass/issues)
+- **Technical problems**: Check the [troubleshooting guide](content/00-getting-started/index.qmd#troubleshooting)
+
+---
+
+Ready to begin? Start with [Module 00: Getting Started](content/00-getting-started/index.qmd).

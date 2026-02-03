@@ -1,0 +1,13 @@
+sample_id,condition,batch
+t0h_rep1,0h,1
+t0h_rep2,0h,1
+t0h_rep3,0h,2
+t2h_rep1,2h,1
+t2h_rep2,2h,1
+t2h_rep3,2h,2
+t6h_rep1,6h,1
+t6h_rep2,6h,2
+t6h_rep3,6h,2
+t24h_rep1,24h,1
+t24h_rep2,24h,2
+t24h_rep3,24h,2

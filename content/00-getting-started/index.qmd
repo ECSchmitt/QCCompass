@@ -1,0 +1,132 @@
+---
+title: "Module 00: Getting Started"
+description: "Environment setup and basic data skills for proteomics QC"
+---
+
+## Welcome to QC Compass
+
+This module introduces you to the course environment, tools, and basic data handling skills you'll use throughout QC Compass.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Navigate the course environment (Jupyter Lab or local setup)
+2. Load proteomics data from common formats (DIA-NN, MaxQuant)
+3. Understand the structure of proteomics intensity matrices
+4. Perform basic data exploration and sanity checks
+
+## Prerequisites
+
+- Basic Python knowledge (variables, functions, lists, dictionaries)
+- Familiarity with pandas DataFrames (helpful but not required)
+- Understanding of mass spectrometry-based proteomics concepts
+
+## Getting Your Environment Ready
+
+### Option 1: Binder (Recommended for Beginners)
+
+Click the "Launch Binder" button at the top of any page. This opens a fully configured Jupyter Lab environment in your browser—no installation needed!
+
+::: {.callout-note}
+Binder environments may take 1-2 minutes to start. Your work is not saved after the session ends, so download any notebooks you want to keep.
+:::
+
+### Option 2: Local Installation
+
+For a persistent local environment:
+
+```bash
+# Clone the repository
+git clone https://github.com/ECSchmitt/QCCompass.git
+cd QCCompass
+
+# Create conda environment
+conda env create -f environment.yml
+conda activate qccompass
+
+# Start Jupyter Lab
+jupyter lab
+```
+
+## Course Structure
+
+Each module follows a consistent pattern:
+
+1. **Concept pages** - Explanations and background (like this page)
+2. **Interactive notebooks** - Hands-on exercises with real data
+3. **Quizzes** - Check your understanding
+4. **Decision logs** - Document your QC decisions
+
+## Data Formats We'll Use
+
+### DIA-NN Output
+
+DIA-NN exports data in parquet format. Key columns:
+
+| Column | Description |
+|--------|-------------|
+| `Run` | Sample/run identifier |
+| `Protein.Group` | Protein group identifier |
+| `PG.MaxLFQ` | MaxLFQ-normalized protein intensity |
+
+### MaxQuant Output
+
+MaxQuant produces several text files:
+
+| File | Contents |
+|------|----------|
+| `proteinGroups.txt` | Protein-level quantification |
+| `evidence.txt` | Peptide-level data |
+| `Phospho(STY)Sites.txt` | Phosphorylation sites |
+| `GlyGly(K)Sites.txt` | Ubiquitination sites |
+
+## The QC Mindset
+
+Quality control isn't about blindly applying cutoffs—it's about making **defensible decisions** based on evidence. Throughout this course, you'll learn to:
+
+1. **Examine** your data systematically
+2. **Apply** appropriate QC metrics
+3. **Understand** what thresholds mean
+4. **Justify** your decisions with evidence
+5. **Document** everything in a decision log
+
+::: {.callout-important}
+## The Cardinal Rule
+
+Never exclude data without documenting why. Every QC decision should have a clear rationale that you (or someone else) can understand months later.
+:::
+
+## Troubleshooting {#troubleshooting}
+
+### Common Issues
+
+**Binder won't start**
+
+- Try refreshing the page
+- Clear browser cache
+- Use a different browser (Chrome/Firefox work best)
+
+**Package import errors**
+
+```python
+# Make sure you're in the right environment
+import sys
+print(sys.executable)
+
+# Should show path containing 'qccompass'
+```
+
+**Can't find data files**
+
+```python
+# Check your working directory
+import os
+print(os.getcwd())
+
+# Data should be in the 'data' folder
+```
+
+## Next Steps
+
+Ready to start? Open the [introductory notebook](lab-00-intro.ipynb) to practice loading and exploring proteomics data.

@@ -1,0 +1,140 @@
+---
+title: "PTM-to-Proteome Normalization"
+description: "Correcting for protein abundance changes in PTM analysis"
+---
+
+## The Problem
+
+Imagine you're studying how a drug affects phosphorylation. You find that phosphosite S123 on ProteinX is 50% lower in treated cells.
+
+**Question**: Is ProteinX less phosphorylated, or is there just less ProteinX?
+
+If ProteinX abundance also dropped 50%, then the *stoichiometry* of phosphorylation is unchanged—you're seeing a protein abundance effect, not a regulatory change.
+
+## Why This Matters
+
+::: {.callout-danger}
+## Real-World Impact
+
+Without proteome normalization:
+- **False positives**: You report "decreased phosphorylation" when the protein just decreased
+- **False negatives**: True phosphorylation changes are masked if the protein changed in the opposite direction
+- **Biological misinterpretation**: Concluding a kinase was inhibited when really the substrate protein was degraded
+:::
+
+## The Solution
+
+When you have matched proteome data (same samples, same conditions):
+
+```
+Normalized site intensity = Site intensity / Protein intensity
+```
+
+Or for log-transformed data:
+
+```
+Normalized site intensity = log2(Site) - log2(Protein)
+```
+
+### Visual Example
+
+```{mermaid}
+flowchart LR
+    A[Raw Site FC: -2] --> B{Protein FC?}
+    B -->|FC = -2| C[Normalized: 0<br/>No phospho change]
+    B -->|FC = 0| D[Normalized: -2<br/>True phospho decrease]
+    B -->|FC = +1| E[Normalized: -3<br/>Even stronger effect]
+```
+
+## When to Normalize
+
+### Always Normalize When:
+
+1. You have matched proteome data from the same samples
+2. Proteins show abundance changes between conditions
+3. You want to identify true regulatory changes
+
+### Skip Normalization When:
+
+1. You only have phospho data (no proteome)
+2. You're studying a treatment that doesn't affect protein levels
+3. You're only interested in phosphopeptide detection (not regulation)
+
+## Practical Implementation
+
+### Step 1: Prepare Your Data
+
+You need:
+- Phosphosite matrix (sites × samples)
+- Proteome matrix (proteins × samples)
+- Mapping from sites to proteins
+
+### Step 2: Map Sites to Proteins
+
+```{python}
+#| eval: false
+# Example mapping
+site_to_protein = {
+    'Q9Y6K9_S123': 'Q9Y6K9',
+    'P12345_T456': 'P12345',
+    # ...
+}
+```
+
+### Step 3: Normalize
+
+```{python}
+#| eval: false
+from utils import stats
+
+normalized_phospho = stats.normalize_ptm_to_proteome(
+    ptm_matrix=phospho_matrix,
+    proteome_matrix=proteome_matrix,
+    mapping=site_to_protein,
+    method='subtract'  # For log-transformed data
+)
+```
+
+### Step 4: Re-evaluate Changes
+
+After normalization:
+- Sites that changed because protein changed → fold change near 0
+- Sites with true phosphorylation changes → fold change preserved
+- Sites where protein and phospho changed oppositely → enhanced signal
+
+## Visualizing the Effect
+
+In the lab notebook, you'll create:
+
+1. **Scatter plot**: Raw phospho FC vs. Normalized phospho FC
+2. **Highlight**: Sites where the conclusion changes after normalization
+3. **Protein abundance plot**: Sites on proteins with significant abundance changes
+
+## Decision Point
+
+::: {.callout-note}
+## When Is Proteome Normalization Essential vs. Optional?
+
+**Essential:**
+- Comparing conditions with known protein-level changes (e.g., degradation)
+- Time-course experiments where proteins accumulate/degrade
+- Any experiment where you want to claim "phosphorylation regulation"
+
+**Optional:**
+- Very short treatments (minutes) where protein levels can't change
+- Experiments focused only on site identification
+- When no matched proteome data is available (document this limitation!)
+:::
+
+## Common Pitfalls
+
+1. **Missing protein data**: Not all phosphoproteins are detected in the proteome
+   - Solution: Only normalize sites where protein is detected; analyze others separately
+
+2. **Different dynamic range**: Phospho enrichment changes detection characteristics
+   - Solution: Use matched samples processed identically except for enrichment
+
+3. **Multi-site proteins**: One protein, many sites
+   - Solution: Normalize each site independently to the same protein value
+
+[Continue to Lab 03 →](lab-03-phospho.ipynb)

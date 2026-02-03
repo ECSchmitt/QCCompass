@@ -1,0 +1,146 @@
+---
+title: "Capstone Rubric"
+description: "Evaluation criteria for the capstone QC report"
+---
+
+## What Makes a Good QC Report?
+
+A professional QC report should:
+
+1. **Be reproducible** - Someone else can follow your analysis
+2. **Be justified** - Every decision has a documented rationale
+3. **Be complete** - Nothing is assumed or skipped
+4. **Be honest** - Limitations and caveats are acknowledged
+
+## Detailed Rubric
+
+### 1. Data Understanding (20 points)
+
+| Points | Criteria |
+|--------|----------|
+| 20 | Correctly identifies data type, experimental design, and expected patterns |
+| 15 | Identifies data type and design but misses some expected patterns |
+| 10 | Partially identifies design with gaps |
+| 5 | Attempts identification but mostly incorrect |
+| 0 | No attempt or completely wrong |
+
+### 2. Issue Identification (25 points)
+
+| Points | Criteria |
+|--------|----------|
+| 25 | Identifies all planted issues with correct characterization |
+| 20 | Identifies most issues (>75%) |
+| 15 | Identifies some issues (50-75%) |
+| 10 | Identifies few issues (<50%) |
+| 0 | Fails to identify any issues |
+
+**Planted issues to find:**
+- Sample-level QC problems
+- Feature-level QC problems
+- Normalization needs
+- Batch effects (if present)
+- Contamination (if present)
+
+### 3. Threshold Selection (20 points)
+
+| Points | Criteria |
+|--------|----------|
+| 20 | Explores multiple thresholds, justifies final choice with impact assessment |
+| 15 | Explores thresholds with reasonable justification |
+| 10 | Uses defaults with some justification |
+| 5 | Uses defaults without justification |
+| 0 | No threshold consideration |
+
+### 4. Documentation Quality (20 points)
+
+| Points | Criteria |
+|--------|----------|
+| 20 | Complete decision log with all decisions, rationales, and metrics |
+| 15 | Most decisions documented with rationales |
+| 10 | Some documentation but gaps exist |
+| 5 | Minimal documentation |
+| 0 | No documentation |
+
+**Required documentation:**
+- Every threshold choice
+- Every exclusion decision
+- Normalization choice
+- Go/no-go decision with factors
+
+### 5. Go/No-Go Decision (15 points)
+
+| Points | Criteria |
+|--------|----------|
+| 15 | Correct decision with comprehensive justification and appropriate caveats |
+| 12 | Correct decision with good justification |
+| 8 | Reasonable decision with partial justification |
+| 4 | Decision made but poorly justified |
+| 0 | No decision or unsupported |
+
+## What the Evaluator Looks For
+
+### Strong Submissions
+
+- Show clear analytical thinking
+- Explore before deciding
+- Acknowledge uncertainty where appropriate
+- Connect QC findings to potential downstream impacts
+- Write as if someone else will use this analysis
+
+### Common Mistakes
+
+- Accepting defaults without exploration
+- Not documenting "obvious" decisions
+- Forgetting to check for batch effects
+- Making go/no-go decisions without considering alternatives
+- Not acknowledging limitations
+
+## Report Template
+
+Your capstone report should include:
+
+```markdown
+# QC Report: [Dataset Name]
+
+## 1. Data Overview
+- Data type identified
+- Experimental design
+- Initial observations
+
+## 2. Quality Assessment
+- Sample-level QC metrics
+- Feature-level QC metrics
+- Visualizations
+
+## 3. Issues Identified
+- Issue 1: Description, evidence, impact
+- Issue 2: ...
+- ...
+
+## 4. Decisions Made
+- Threshold selections with rationale
+- Exclusions with justification
+- Normalization choice
+
+## 5. Go/No-Go Decision
+- Decision: [GO/NO-GO/CONDITIONAL]
+- Confidence: [high/medium/low]
+- Key factors:
+- Caveats:
+
+## 6. Appendix
+- Full decision log
+- Additional visualizations
+```
+
+## Self-Assessment
+
+Before submitting, ask yourself:
+
+1. Could someone reproduce my analysis from this report?
+2. Have I justified every decision?
+3. Did I explore alternatives before deciding?
+4. Are my caveats and limitations clearly stated?
+5. Is my go/no-go decision defensible?
+
+[Begin the Capstone →](lab-07-capstone.ipynb)

@@ -1,0 +1,155 @@
+---
+title: "Quiz 04: Ubiquitination QC"
+description: "Test your understanding of ubiquitin proteomics QC"
+---
+
+## Instructions
+
+Answer the following questions about ubiquitin proteomics QC.
+
+---
+
+### Question 1: K-GG Specificity
+
+Your K-GG enrichment shows only 25% of peptides are K-GG modified. What does this indicate?
+
+::: {.quiz-question}
+**Options:**
+
+A. Normal performance - proceed with analysis
+
+B. Low enrichment efficiency - investigate possible issues
+
+C. Cannot determine without more information
+
+D. Excellent - 25% is above typical values
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Low enrichment efficiency - investigate possible issues**
+
+Typical K-GG enrichment achieves 40-70% specificity. 25% suggests potential issues with antibody quality, sample input, or IP conditions. Investigate before proceeding.
+:::
+
+---
+
+### Question 2: K-GG vs Ubiquitin
+
+A study finds K-GG sites on histones in the nucleus. Which interpretation is MOST appropriate?
+
+::: {.quiz-question}
+**Options:**
+
+A. These are ubiquitination sites on histones
+
+B. These could be NEDDylation sites (NEDD8 is enriched in nucleus)
+
+C. K-GG enrichment doesn't work on nuclear proteins
+
+D. The sites are artifacts
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. These could be NEDDylation sites**
+
+NEDD8 also leaves a K-GG remnant and is particularly relevant for nuclear proteins (e.g., histones, cullins). While ubiquitin is more abundant overall, for specific nuclear substrates, NEDDylation should be considered. Document this limitation.
+:::
+
+---
+
+### Question 3: Enrichment Variation
+
+One sample has 50% fewer K-GG sites than other replicates. The sample passes all other QC metrics (correlation, PCA). What should you do?
+
+::: {.quiz-question}
+**Options:**
+
+A. Exclude it - clear technical problem
+
+B. Keep it - other QC metrics are fine
+
+C. Investigate further - check intensity distribution and IP efficiency
+
+D. Repeat the sample
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. Investigate further**
+
+Lower site numbers alone might indicate:
+- Less starting material (but intensities might be fine)
+- IP efficiency variation (check if detected sites have normal intensities)
+- Real biological difference (fewer ubiquitinated proteins)
+
+Check whether detected sites have similar intensities to other samples. If yes, it might be acceptable for analysis with appropriate caveats.
+:::
+
+---
+
+### Question 4: Proteome Normalization
+
+You're studying how a proteasome inhibitor affects ubiquitination. Proteasome inhibition causes protein accumulation. How does this affect your PTM normalization?
+
+::: {.quiz-question}
+**Options:**
+
+A. Normalization will incorrectly reduce apparent ubiquitination increases
+
+B. Normalization is essential because accumulated proteins will show more ubiquitin sites
+
+C. Skip normalization for this experiment
+
+D. Use the pre-treatment proteome as reference
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Normalization is essential**
+
+When proteins accumulate (e.g., proteasome inhibition), you'll detect more ubiquitin sites simply because there's more substrate. Normalizing to protein abundance reveals true changes in ubiquitination *stoichiometry* rather than just accumulation effects.
+:::
+
+---
+
+### Question 5: Batch Effects
+
+Your PCA shows samples cluster primarily by batch (IP date), not by condition. What's your first step?
+
+::: {.quiz-question}
+**Options:**
+
+A. Proceed - batch effect can be corrected computationally
+
+B. Check if batch is confounded with condition
+
+C. Repeat all IPs on the same day
+
+D. Remove the batch variable from analysis
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Check if batch is confounded with condition**
+
+Before deciding how to handle the batch effect, verify that all conditions are represented in all batches. If batch and condition are confounded (all treated samples in one batch), computational correction won't help and the experiment may need to be redesigned.
+:::
+
+---
+
+## Score Interpretation
+
+- **5/5**: Excellent understanding of ubiquitin QC
+- **3-4/5**: Good grasp, review missed concepts
+- **< 3/5**: Re-read the module, especially K-GG specifics
+
+---
+
+[Return to Module 04](index.qmd) | [Continue to Module 05](../05-pulldowns/index.qmd)

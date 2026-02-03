@@ -1,0 +1,77 @@
+---
+title: "Module 04: Ubiquitination QC"
+description: "Quality control for ubiquitin proteomics (K-GG enrichment)"
+---
+
+## Overview
+
+Ubiquitin proteomics using K-GG remnant peptide enrichment shares many principles with phosphoproteomics but has unique considerations. This module covers ubiquitin-specific QC metrics and challenges.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Evaluate K-GG enrichment efficiency
+2. Apply PTM-to-proteome normalization for ubiquitin sites
+3. Assess ubiquitination-specific quality metrics
+4. Distinguish ubiquitination from other GlyGly modifications
+
+## Ubiquitin-Specific Considerations
+
+### 1. The K-GG Remnant
+
+When ubiquitin is cleaved by trypsin, it leaves a di-glycine (GG) remnant on the modified lysine. This is also true for:
+
+- **Ubiquitin**
+- **NEDD8** (NEDDylation)
+- **ISG15** (ISGylation)
+
+::: {.callout-warning}
+## Not All K-GG is Ubiquitin!
+
+K-GG sites can come from ubiquitin, NEDD8, or ISG15. In most cellular contexts, ubiquitin is dominant, but consider this when interpreting results—especially for nuclear proteins (NEDD8) or viral infection studies (ISG15).
+:::
+
+### 2. Enrichment Performance
+
+K-GG enrichment uses antibodies (typically from Cell Signaling Technology). Assess:
+
+| Metric | What It Tells You |
+|--------|-------------------|
+| % K-GG peptides | Enrichment specificity |
+| Total sites | Coverage depth |
+| Sites per protein | Modification density |
+| Mono vs polyubiquitin | Chain type information |
+
+### 3. Background Issues
+
+Common background in K-GG enrichment:
+
+- **Antibody-derived peptides** (from the IP antibody)
+- **Non-specific binders**
+- **Sample contamination**
+
+### 4. PTM-to-Proteome Normalization
+
+Just like phosphoproteomics, ubiquitin sites need normalization to protein abundance:
+
+- Protein degradation affects ubiquitin site detection
+- Substrate abundance changes confound ubiquitination regulation
+- **Especially important** for degradation studies (where substrates disappear)
+
+## Module Contents
+
+1. [K-GG Enrichment QC](kgg-enrichment.qmd) - Specific metrics
+2. [Lab 04: Ubiquitin QC](lab-04-ubiquitin.ipynb) - Hands-on analysis
+3. [Quiz](quiz-04.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-note}
+## Remember
+
+1. **K-GG ≠ always ubiquitin** - Consider NEDD8/ISG15 in specific contexts
+2. **Enrichment efficiency varies** - Assess per-sample and per-experiment
+3. **Normalize to proteome** when studying ubiquitination regulation
+4. **Document interpretation caveats** about GlyGly modification source
+:::

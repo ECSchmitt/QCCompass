@@ -1,0 +1,176 @@
+---
+title: "Quiz 01: Core QC"
+description: "Test your understanding of core QC concepts"
+---
+
+## Instructions
+
+Answer the following questions to check your understanding of core QC concepts. Select the best answer for each question.
+
+---
+
+### Question 1: Missingness Interpretation
+
+A sample has 35% missing values while other samples in the same condition have 10-15% missing values. What should you do?
+
+::: {.quiz-question}
+**Options:**
+
+A. Automatically exclude it - 35% is above the typical 30% threshold
+
+B. Investigate further - check correlation with other samples and look for patterns
+
+C. Keep it - missing values are normal in proteomics
+
+D. Impute all missing values before deciding
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Investigate further**
+
+High missingness alone isn't sufficient reason for exclusion. Check if the sample correlates well with other samples despite the missingness. Look at *why* values are missing - is it random or systematic? Consider the experimental context.
+:::
+
+---
+
+### Question 2: Correlation Thresholds
+
+You're analyzing a dataset with treatment vs. control samples. Control replicates correlate at r=0.95, but treatment replicates correlate at only r=0.75. What's the most likely explanation?
+
+::: {.quiz-question}
+**Options:**
+
+A. The treatment samples have technical problems and should be excluded
+
+B. The treatment induced biological heterogeneity, which is expected
+
+C. You should use a different correlation method (Spearman instead of Pearson)
+
+D. The dataset has a batch effect
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. The treatment induced biological heterogeneity**
+
+Lower correlation among treatment samples is often expected because treatments can induce variable responses. This is biology, not a technical problem. You would only be concerned if the treatment samples didn't cluster together in PCA or if some correlate poorly with *all* other samples.
+:::
+
+---
+
+### Question 3: PCA Outliers
+
+A sample is flagged as a PCA outlier (z-score = 3.5). You notice it's from the treatment group and clusters separately from controls. Should you exclude it?
+
+::: {.quiz-question}
+**Options:**
+
+A. Yes - any sample with z-score > 3 should be excluded
+
+B. Yes - but only if it also fails other QC metrics
+
+C. No - this appears to be a biological effect (treatment response)
+
+D. No - PCA outlier detection is unreliable
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. No - this appears to be a biological effect**
+
+If a treatment sample separates from controls in PCA, that's often the expected biological signal! PCA outlier detection should be interpreted in the context of your experimental design. Only exclude samples that are outliers *within* their experimental group without biological explanation.
+:::
+
+---
+
+### Question 4: Threshold Selection
+
+You're choosing a missingness threshold for sample filtering. At 30% threshold, 2 samples are flagged. At 25% threshold, 5 samples are flagged. What information do you need to make a decision?
+
+::: {.quiz-question}
+**Options:**
+
+A. The p-value for differential missingness between flagged and non-flagged samples
+
+B. Which experimental conditions the borderline samples (25-30% missing) belong to
+
+C. The average missingness across all publicly available proteomics datasets
+
+D. Whether the data was collected using DDA or DIA
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. Which experimental conditions the borderline samples belong to**
+
+You need to understand the impact of your threshold choice. If excluding those 3 additional samples would leave one condition with only 2 replicates, you might prefer the lenient threshold. Alternatively, if they're spread across conditions, you can afford to be stricter. Context matters!
+:::
+
+---
+
+### Question 5: Decision Documentation
+
+What is the PRIMARY reason for maintaining a QC decision log?
+
+::: {.quiz-question}
+**Options:**
+
+A. To satisfy journal requirements for data sharing
+
+B. To enable reproducibility and justify your analytical choices
+
+C. To create a checklist for future experiments
+
+D. To calculate quality scores for each sample
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. To enable reproducibility and justify your analytical choices**
+
+A decision log serves as documentation of *why* you made specific choices. This is essential for reproducibility (others can understand your decisions), for your future self (you'll forget the rationale in 6 months), and for defending your analysis during peer review.
+:::
+
+---
+
+### Question 6: Multiple QC Failures
+
+A sample has 25% missingness (passes), correlation of 0.78 (borderline fail at 0.8 threshold), and PCA z-score of 2.8 (passes). How should you handle this?
+
+::: {.quiz-question}
+**Options:**
+
+A. Exclude it - it failed one metric
+
+B. Keep it - it only failed one metric and that was borderline
+
+C. Investigate the correlation more deeply - which samples does it correlate poorly with?
+
+D. Lower the correlation threshold to 0.75 so it passes
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. Investigate the correlation more deeply**
+
+Borderline failures warrant investigation, not automatic decisions. Check: Does it correlate poorly with ALL samples or just some? Is it from a treatment group that might be expected to differ? Does it cluster appropriately in PCA? The answer determines whether 0.78 is acceptable for this dataset.
+:::
+
+---
+
+## Score Interpretation
+
+- **6/6**: Excellent! You understand QC principles deeply.
+- **4-5/6**: Good grasp of concepts. Review the questions you missed.
+- **< 4/6**: Re-read the module content and repeat the lab exercise.
+
+---
+
+[Return to Module 01](index.qmd) | [Continue to Module 02](../02-global-proteome/index.qmd)

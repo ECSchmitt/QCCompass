@@ -1,0 +1,13 @@
+sample_id,condition,batch
+sample_01,A,1
+sample_02,A,1
+sample_03,A,2
+sample_04,A,2
+sample_05,B,1
+sample_06,B,1
+sample_07,B,2
+sample_08,B,2
+sample_09,C,1
+sample_10,C,1
+sample_11,C,2
+sample_12,C,2

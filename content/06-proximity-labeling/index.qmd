@@ -1,0 +1,103 @@
+---
+title: "Module 06: Proximity Labeling QC"
+description: "Quality control for BioID, TurboID, and APEX experiments"
+---
+
+## Overview
+
+Proximity labeling methods (BioID, TurboID, APEX) identify proteins near a bait by enzymatic labeling rather than physical interaction. This introduces unique QC considerations related to background labeling and spatial resolution.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Understand principles of different proximity labeling methods
+2. Assess background biotinylation/labeling
+3. Evaluate spatial specificity of labeling
+4. Apply appropriate control strategies
+
+## Proximity Labeling Methods
+
+### BioID / TurboID (Biotin Ligase)
+
+| Aspect | BioID | TurboID |
+|--------|-------|---------|
+| Enzyme | BirA* | Engineered BirA* |
+| Labeling time | 18-24 hours | 10 minutes - 1 hour |
+| Substrate | Biotin | Biotin |
+| Radius | ~10-20 nm | ~10-20 nm |
+
+### APEX (Peroxidase)
+
+| Aspect | APEX2 |
+|--------|-------|
+| Enzyme | Engineered ascorbate peroxidase |
+| Labeling time | 1 minute |
+| Substrate | Biotin-phenol + H₂O₂ |
+| Radius | ~20 nm |
+
+### Key Differences
+
+```{mermaid}
+flowchart LR
+    A[Proximity Labeling] --> B[BioID/TurboID]
+    A --> C[APEX]
+    B --> D[Longer labeling<br/>More stable proteins]
+    C --> E[Snap-shot<br/>Dynamic interactions]
+```
+
+## QC Considerations
+
+### 1. Background Labeling
+
+Even without bait, cells have endogenous biotinylated proteins:
+- Carboxylases (pyruvate carboxylase, etc.)
+- Natural biotin-binding proteins
+
+**Control:** Always include non-expressing or catalytically dead controls.
+
+### 2. Labeling Efficiency
+
+Assess:
+- Total biotinylated protein (streptavidin blot)
+- Number of labeled proteins identified
+- Consistency across replicates
+
+### 3. Spatial Diffusion
+
+The labeled radius means you're identifying **proximal** proteins, not necessarily direct interactors:
+- Proteins in the same compartment may be labeled
+- Very abundant proteins may dominate
+- Background increases with longer labeling times
+
+::: {.callout-warning}
+## Proximity ≠ Interaction
+
+A protein labeled by proximity doesn't mean it physically interacts with your bait. It means it was nearby during labeling. Always interpret with this caveat.
+:::
+
+### 4. Expression Level Effects
+
+Bait overexpression can cause:
+- Mislocalization
+- Artificial interactions
+- Dominant background
+
+**Best practice:** Titrate expression; compare to endogenous localization if possible.
+
+## Module Contents
+
+1. [Proximity Methods](methods.qmd) - Method-agnostic principles
+2. [Lab 06: Proximity QC](lab-06-proximity.ipynb) - Hands-on analysis
+3. [Quiz](quiz-06.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-note}
+## Remember
+
+1. **Background is inherent** - Plan for it with appropriate controls
+2. **Proximity ≠ interaction** - You're mapping neighborhoods, not binding
+3. **Time matters** - Longer labeling = more proteins but less specificity
+4. **Expression matters** - Overexpression artifacts are common
+:::

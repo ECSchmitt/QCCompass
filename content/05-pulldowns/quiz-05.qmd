@@ -1,0 +1,150 @@
+---
+title: "Quiz 05: Pull-down QC"
+description: "Test your understanding of IP-MS quality control"
+---
+
+## Instructions
+
+Answer the following questions about pull-down experiment QC.
+
+---
+
+### Question 1: Control Selection
+
+You're doing an IP of endogenous ProteinX using a commercial antibody. Which control is MOST appropriate?
+
+::: {.quiz-question}
+**Options:**
+
+A. Bead-only control
+
+B. IgG control (same species)
+
+C. Knockout cells + IgG control
+
+D. Empty vector transfected cells
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**C. Knockout cells + IgG control**
+
+For endogenous IP, both IgG (antibody background) and knockout (bait-independent background) are ideal. Using both gives the most confidence. Bead-only misses antibody background; empty vector is for tagged overexpression.
+:::
+
+---
+
+### Question 2: Enrichment Interpretation
+
+ProteinA is detected in 3/3 bait samples and 2/3 control samples with similar intensities. What's your conclusion?
+
+::: {.quiz-question}
+**Options:**
+
+A. ProteinA is a specific interactor (detected consistently in bait)
+
+B. ProteinA is likely background (similar presence in controls)
+
+C. ProteinA is a weak interactor
+
+D. Need more replicates to decide
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. ProteinA is likely background**
+
+Detection in controls with similar intensity indicates ProteinA is not specifically enriched in the bait IP. It's probably a non-specific binder or contaminant.
+:::
+
+---
+
+### Question 3: Bead-Only Control Limitation
+
+Why is bead-only control insufficient for most endogenous IP experiments?
+
+::: {.quiz-question}
+**Options:**
+
+A. Beads don't capture any proteins
+
+B. It misses proteins that bind to the antibody non-specifically
+
+C. Bead-only controls have too much background
+
+D. It's technically difficult to prepare
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. It misses proteins that bind to the antibody**
+
+Bead-only controls don't have antibody, so they can't identify proteins that bind to the antibody itself (Fc region, light/heavy chains) rather than specifically to the bait.
+:::
+
+---
+
+### Question 4: Contaminant Assessment
+
+HSP70 is detected in 100% of both bait and control samples with high intensity. Should you:
+
+::: {.quiz-question}
+**Options:**
+
+A. Report it as an interactor - it's consistently detected
+
+B. Exclude it as a likely contaminant
+
+C. Include it only if there's 2-fold enrichment over controls
+
+D. It depends on whether your bait is a known HSP70 client
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**D. It depends on your biological context**
+
+HSP70 is a common contaminant BUT it's also a real chaperone that interacts with many proteins. If your bait is a known HSP70 client or could plausibly interact, you might include it with appropriate caveats. Context matters!
+:::
+
+---
+
+### Question 5: Multiple Controls
+
+Your bait shows 100 interactors vs. bead-only control but only 30 interactors vs. IgG control. What does this suggest?
+
+::: {.quiz-question}
+**Options:**
+
+A. The IgG control is too stringent
+
+B. Approximately 70 proteins bind the antibody non-specifically
+
+C. The bead-only control failed
+
+D. You should use the bead-only results
+:::
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+**B. ~70 proteins bind antibody non-specifically**
+
+The difference suggests 70 proteins are enriched over beads but not over IgG—meaning they're binding to the antibody, not specifically to your bait. This is why IgG controls are important for endogenous IPs.
+:::
+
+---
+
+## Score Interpretation
+
+- **5/5**: Excellent understanding of pull-down QC
+- **3-4/5**: Good foundation, review control concepts
+- **< 3/5**: Re-read the controls section carefully
+
+---
+
+[Return to Module 05](index.qmd) | [Continue to Module 06](../06-proximity-labeling/index.qmd)

@@ -1,0 +1,81 @@
+---
+title: "Module 05: Pull-down QC"
+description: "Quality control for immunoprecipitation and affinity purification experiments"
+---
+
+## Overview
+
+Pull-down experiments (IP-MS, AP-MS) present unique QC challenges because you're specifically *enriching* for interactors while trying to distinguish true interactions from background. This module covers control strategies and enrichment assessment.
+
+## Learning Objectives
+
+By the end of this module, you will be able to:
+
+1. Evaluate different control strategies for pull-downs
+2. Assess enrichment over background
+3. Identify common contaminants and non-specific binders
+4. Make defensible decisions about interaction confidence
+
+## Pull-down Specific Considerations
+
+### 1. The Fundamental Challenge
+
+In pull-down experiments, you're looking for proteins that:
+- **DO** interact with your bait
+- **DON'T** just stick to beads, antibody, or appear in any IP
+
+This requires appropriate **controls** and **enrichment analysis**.
+
+### 2. Control Strategies
+
+| Control Type | Description | Strengths | Limitations |
+|--------------|-------------|-----------|-------------|
+| **Bead-only** | Beads without bait/antibody | Simple, catches bead binders | Misses antibody background |
+| **IgG control** | Non-specific IgG antibody | Captures antibody background | May not bind to same proteins |
+| **Inactive mutant** | Bait with disrupted binding site | Best biological control | Requires mutation, may not fully inactivate |
+| **Knockout/knockdown** | Cells lacking bait protein | Gold standard | Requires cell line, may have indirect effects |
+
+::: {.callout-tip}
+## Best Practice
+
+Use **multiple control types** when possible. Each has limitations; combining them provides stronger evidence.
+:::
+
+### 3. Known Contaminants
+
+Common non-specific binders in pull-downs:
+
+- **Cytoskeletal proteins** (actins, tubulins, keratins)
+- **Ribosomal proteins**
+- **Chaperones** (HSP70, HSP90)
+- **Abundant metabolic enzymes**
+
+Databases like the [CRAPome](https://reprint-apms.org/) help identify common contaminants.
+
+### 4. Enrichment Scoring
+
+Don't just ask "is protein X detected in the bait?"
+
+Ask: "Is protein X **enriched** in bait vs. control?"
+
+Common metrics:
+- **Fold enrichment** = Bait intensity / Control intensity
+- **SAINT score** = Probability of true interaction
+- **Presence/absence** = Detected in bait, absent in control
+
+## Module Contents
+
+1. [Control Strategies](controls.qmd) - Comparing approaches
+2. [Lab 05: Pulldown QC](lab-05-pulldown.ipynb) - Hands-on analysis
+3. [Quiz](quiz-05.qmd) - Test your understanding
+
+## Key Takeaways
+
+::: {.callout-note}
+## Remember
+
+1. **Controls are essential** - No control = no confidence
+2. **Multiple controls are better** - Each has blind spots
+3. **Enrichment > Detection** - Just being detected isn't enough
+4. **Document your criteria** - How did you define "interactor"?
+:::

@@ -1,0 +1,96 @@
+---
+title: "Phosphosite Localization"
+description: "Understanding and filtering by localization confidence"
+---
+
+## What is Localization?
+
+When a phosphopeptide is identified, we know:
+1. The peptide sequence
+2. That it's phosphorylated
+
+But we may not know *exactly* which residue carries the phosphate group.
+
+### Example
+
+Consider the peptide: `ASVS*PVTEK` (where * marks the phosphorylation)
+
+If the S/T/Y residues are close together, the MS2 fragmentation may not distinguish between:
+- A**S**VSPVTEK
+- ASV**S**PVTEK
+
+## Localization Probability
+
+Search engines calculate a **localization probability** (0-1) based on:
+
+- Presence/absence of diagnostic fragment ions
+- Intensity of those ions
+- Peptide sequence (spacing of S/T/Y)
+
+### Interpretation
+
+| Probability | Confidence | Terminology |
+|-------------|------------|-------------|
+| > 0.99 | Very high | Unambiguous |
+| 0.90 - 0.99 | High | Class I |
+| 0.75 - 0.90 | Medium | Class II |
+| < 0.75 | Low | Ambiguous |
+
+## The Threshold Debate
+
+### Case for Strict (≥ 0.9)
+
+- Higher confidence in site identity
+- More reliable for:
+  - Kinase-substrate predictions
+  - Structural modeling
+  - Cross-study comparisons
+
+### Case for Lenient (≥ 0.75)
+
+- Larger dataset (more statistical power)
+- Acceptable for:
+  - Pathway enrichment
+  - Global pattern analysis
+  - Exploratory studies
+
+## Making Your Choice
+
+Consider:
+
+1. **Your downstream analysis**
+   - Mapping to known kinase motifs? Use strict.
+   - General pathway enrichment? Lenient may be fine.
+
+2. **Your sample type**
+   - Low-abundance samples may have lower localization overall
+   - Strict thresholds might eliminate too much data
+
+3. **Consistency**
+   - Use the same threshold across conditions
+   - Document your choice
+
+## Practical Exercise
+
+In the lab notebook, you'll:
+
+1. Examine the distribution of localization probabilities
+2. Compare data quantity at different thresholds
+3. Decide on a threshold and justify your choice
+
+```{python}
+#| eval: false
+# Example: Compare thresholds
+thresholds = [0.75, 0.9, 0.99]
+for thresh in thresholds:
+    n_sites = (localization_prob >= thresh).sum()
+    print(f"Threshold {thresh}: {n_sites} sites")
+```
+
+## Key Point
+
+::: {.callout-important}
+There is no universally "correct" threshold. The right choice depends on your experimental goals and must be documented with rationale.
+:::
+
+[Continue to PTM Normalization →](ptm-normalization.qmd)
